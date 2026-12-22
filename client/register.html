@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Create your free StudyFlow account and organize student life." />
+    <title>Create account - StudyFlow</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="auth-body">
+    <main class="auth-shell">
+      <section class="auth-brand-panel">
+        <a class="brand brand-light" href="/register" aria-label="StudyFlow home">
+          <span class="brand-mark"><i class="bi bi-mortarboard-fill"></i></span>
+          <span class="brand-copy">
+            <strong>StudyFlow</strong>
+            <small>Student organizer</small>
+          </span>
+        </a>
+
+        <div class="auth-brand-content">
+          <span class="eyebrow eyebrow-light"><i class="bi bi-stars"></i> Built for student life</span>
+          <h1>One calm place for everything you're studying.</h1>
+          <p>
+            Stop juggling five different apps. StudyFlow keeps your tasks, timetable,
+            notes and focus time together.
+          </p>
+
+          <div class="auth-stat-row">
+            <div class="auth-stat">
+              <strong>25 min</strong>
+              <span>Pomodoro focus</span>
+            </div>
+            <div class="auth-stat">
+              <strong>4 tools</strong>
+              <span>In one workspace</span>
+            </div>
+            <div class="auth-stat">
+              <strong>24/7</strong>
+              <span>Available to you</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="auth-brand-footer">StudyFlow &copy; 2026 &middot; Plan less. Learn more.</p>
+      </section>
+
+      <section class="auth-form-panel">
+        <div class="auth-form-wrap">
+          <a class="brand auth-mobile-brand d-lg-none" href="/register" aria-label="StudyFlow home">
+            <span class="brand-mark"><i class="bi bi-mortarboard-fill"></i></span>
+            <span class="brand-copy">
+              <strong>StudyFlow</strong>
+              <small>Student organizer</small>
+            </span>
+          </a>
+
+          <div class="auth-form-header">
+            <span class="auth-kicker">Get started</span>
+            <h2>Create your account</h2>
+            <p>It takes less than a minute. No credit card, no clutter.</p>
+          </div>
+
+          <div class="form-alert d-none" id="authError" role="alert"></div>
+
+          <form id="registerForm" novalidate>
+            <div class="mb-3">
+              <label class="form-label" for="registerName">Full name</label>
+              <input
+                class="form-control"
+                type="text"
+                id="registerName"
+                name="name"
+                placeholder="e.g. Alex Sharma"
+                autocomplete="name"
+                maxlength="60"
+                required
+              />
+              <div class="invalid-feedback"></div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="registerEmail">Email address</label>
+              <input
+                class="form-control"
+                type="email"
+                id="registerEmail"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              />
+              <div class="invalid-feedback"></div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="registerPassword">Password</label>
+              <div class="password-field">
+                <input
+                  class="form-control"
+                  type="password"
+                  id="registerPassword"
+                  name="password"
+                  placeholder="Create a password"
+                  autocomplete="new-password"
+                  required
+                />
+                <button
+                  class="password-toggle"
+                  type="button"
+                  data-password-target="registerPassword"
+                  aria-label="Show password"
+                >
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+              <div class="invalid-feedback"></div>
+              <ul class="password-rules" id="passwordRules">
+                <li data-rule="length"><i class="bi bi-circle"></i> At least 8 characters</li>
+                <li data-rule="letter"><i class="bi bi-circle"></i> Contains a letter</li>
+                <li data-rule="number"><i class="bi bi-circle"></i> Contains a number</li>
+              </ul>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="registerConfirmPassword">Confirm password</label>
+              <div class="password-field">
+                <input
+                  class="form-control"
+                  type="password"
+                  id="registerConfirmPassword"
+                  name="confirmPassword"
+                  placeholder="Type your password again"
+                  autocomplete="new-password"
+                  required
+                />
+                <button
+                  class="password-toggle"
+                  type="button"
+                  data-password-target="registerConfirmPassword"
+                  aria-label="Show password"
+                >
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+              <div class="invalid-feedback"></div>
+            </div>
+
+            <button class="btn btn-primary btn-auth-submit" type="submit" id="registerSubmitBtn">
+              Create account
+            </button>
+          </form>
+
+          <p class="auth-switch">
+            Already have an account? <a href="/login">Sign in</a>
+          </p>
+
+          <div class="auth-security-note">
+            <i class="bi bi-shield-check"></i>
+            <span>Accounts are secured by Firebase Authentication and never stored as plain text.</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/js/auth.js"></script>
+  </body>
+</html>

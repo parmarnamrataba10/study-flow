@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="StudyFlow helps students organize tasks, study sessions, notes and focus time."
+    />
+    <title>StudyFlow - Dashboard</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="app-body">
+    <div class="app-shell">
+      <aside class="app-sidebar" id="appSidebar" aria-label="Main navigation">
+        <div class="sidebar-brand-row">
+          <a class="brand" href="/" aria-label="StudyFlow home">
+            <span class="brand-mark"><i class="bi bi-mortarboard-fill"></i></span>
+            <span class="brand-copy">
+              <strong>StudyFlow</strong>
+              <small>Student organizer</small>
+            </span>
+          </a>
+          <button
+            class="icon-btn sidebar-close d-lg-none"
+            id="sidebarCloseBtn"
+            type="button"
+            aria-label="Close navigation"
+          >
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <p class="sidebar-label">Workspace</p>
+          <button class="sidebar-link active" type="button" data-section="dashboard">
+            <i class="bi bi-grid-1x2-fill"></i>
+            <span>Dashboard</span>
+          </button>
+          <button class="sidebar-link" type="button" data-section="tasks">
+            <i class="bi bi-check2-square"></i>
+            <span>Tasks</span>
+          </button>
+          <button class="sidebar-link" type="button" data-section="planner">
+            <i class="bi bi-calendar-week"></i>
+            <span>Study planner</span>
+          </button>
+          <button class="sidebar-link" type="button" data-section="notes">
+            <i class="bi bi-journal-text"></i>
+            <span>Quick notes</span>
+          </button>
+          <button class="sidebar-link" type="button" data-section="timer">
+            <i class="bi bi-stopwatch"></i>
+            <span>Focus timer</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="sidebar-tip">
+            <span class="sidebar-tip-icon"><i class="bi bi-lightbulb"></i></span>
+            <p>
+              <strong>Focus tip</strong>
+              <span>Study in 25-minute blocks, then take a 5-minute break.</span>
+            </p>
+          </div>
+          <button class="sidebar-link sidebar-logout" type="button" id="sidebarLogoutBtn">
+            <i class="bi bi-box-arrow-right"></i>
+            <span>Sign out</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+      <div class="app-main">
+        <header class="app-topbar">
+          <div class="topbar-left">
+            <button
+              class="icon-btn mobile-menu-btn"
+              id="mobileMenuBtn"
+              type="button"
+              aria-label="Open navigation"
+            >
+              <i class="bi bi-list"></i>
+            </button>
+            <div class="page-heading">
+              <h1 id="pageTitle">Dashboard</h1>
+              <p id="pageSubtitle">Your study overview at a glance</p>
+            </div>
+          </div>
+
+          <div class="topbar-right">
+            <div class="date-pill d-none d-md-flex">
+              <i class="bi bi-calendar3"></i>
+              <span id="topbarDate">Today</span>
+            </div>
+
+            <div class="dropdown">
+              <button
+                class="user-menu dropdown-toggle"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                <span class="avatar" id="userAvatar">S</span>
+                <span class="user-menu-text">
+                  <strong id="userName">Loading...</strong>
+                  <small>Student</small>
+                </span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+                <li class="user-dropdown-header">
+                  <strong id="dropdownUserName">StudyFlow user</strong>
+                  <span id="dropdownUserEmail"></span>
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <button class="dropdown-item" type="button" id="logoutBtn">
+                    <i class="bi bi-box-arrow-right me-2"></i>Sign out
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </header>
+
+        <main class="app-content">
+          <!-- ============================ DASHBOARD ============================ -->
+          <section
+            class="app-section active"
+            id="section-dashboard"
+            data-title="Dashboard"
+            data-subtitle="Your study overview at a glance"
+          >
+            <div class="welcome-banner">
+              <div>
+                <span class="eyebrow"><i class="bi bi-stars"></i> Let's make today count</span>
+                <h2>Welcome back, <span id="welcomeName">student</span></h2>
+                <p id="welcomeDate">Loading today's date...</p>
+              </div>
+              <div class="welcome-actions">
+                <button
+                  class="btn btn-primary"
+                  type="button"
+                  data-go-section="tasks"
+                  data-open-task="true"
+                >
+                  <i class="bi bi-plus-lg"></i> Add task
+                </button>
+                <button class="btn btn-outline-secondary" type="button" data-go-section="timer">
+                  <i class="bi bi-play-fill"></i> Focus timer
+                </button>
+              </div>
+            </div>
+
+            <div class="row g-3 stats-grid">
+              <div class="col-6 col-xl-3">
+                <div class="card stat-card">
+                  <span class="stat-icon stat-icon-blue"><i class="bi bi-list-check"></i></span>
+                  <div class="stat-copy">
+                    <span class="stat-label">Total tasks</span>
+                    <strong class="stat-value" id="statTotalTasks">--</strong>
+                    <span class="stat-foot">All time</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-6 col-xl-3">
+                <div class="card stat-card">
+                  <span class="stat-icon stat-icon-green"><i class="bi bi-check-circle"></i></span>
+                  <div class="stat-copy">
+                    <span class="stat-label">Completed</span>
+                    <strong class="stat-value" id="statCompletedTasks">--</strong>
+                    <span class="stat-foot">Well done</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-6 col-xl-3">
+                <div class="card stat-card">
+                  <span class="stat-icon stat-icon-amber"><i class="bi bi-hourglass-split"></i></span>
+                  <div class="stat-copy">
+                    <span class="stat-label">Pending</span>
+                    <strong class="stat-value" id="statPendingTasks">--</strong>
+                    <span class="stat-foot">Still to do</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-6 col-xl-3">
+                <div class="card stat-card">
+                  <span class="stat-icon stat-icon-teal"><i class="bi bi-clock-history"></i></span>
+                  <div class="stat-copy">
+                    <span class="stat-label">Study today</span>
+                    <strong class="stat-value" id="statStudyToday">--</strong>
+                    <span class="stat-foot" id="statStudyTodayFoot">Planned time</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row g-4 dashboard-grid">
+              <div class="col-xl-7">
+                <div class="card panel h-100">
+                  <div class="panel-header">
+                    <div>
+                      <h3>Upcoming tasks</h3>
+                      <p>The next deadlines on your list.</p>
+                    </div>
+                    <button class="text-link" type="button" data-go-section="tasks">
+                      View all <i class="bi bi-arrow-right"></i>
+                    </button>
+                  </div>
+                  <div class="panel-body" id="upcomingTasksList" aria-live="polite">
+                    <div class="skeleton-row">
+                      <span class="skeleton skeleton-circle"></span>
+                      <span class="skeleton skeleton-line"></span>
+                    </div>
+                    <div class="skeleton-row">
+                      <span class="skeleton skeleton-circle"></span>
+                      <span class="skeleton skeleton-line short"></span>
+                    </div>
+                    <div class="skeleton-row">
+                      <span class="skeleton skeleton-circle"></span>
+                      <span class="skeleton skeleton-line"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-xl-5">
+                <div class="card panel progress-panel">
+                  <div class="panel-header">
+                    <div>
+                      <h3>Today's progress</h3>
+                      <p>Tasks due today.</p>
+                    </div>
+                  </div>
+                  <div class="progress-panel-body">
+                    <div class="today-progress-top">
+                      <div class="mini-progress-ring" id="todayProgressRing">
+                        <span id="todayProgressValue">0%</span>
+                      </div>
+                      <div>
+                        <strong id="todayProgressTitle">No tasks due today</strong>
+                        <p id="todayTasksSummary">Add a task with today's due date.</p>
+                      </div>
+                    </div>
+                    <div
+                      class="progress track"
+                      role="progressbar"
+                      aria-label="Today's task progress"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-valuenow="0"
+                      id="todayProgressTrack"
+                    >
+                      <div class="progress-bar" id="todayProgressBar"></div>
+                    </div>
+                    <div class="progress-meta">
+                      <span><i class="bi bi-exclamation-circle"></i> <span id="overdueCount">0</span> overdue</span>
+                      <span><i class="bi bi-journal-text"></i> <span id="notesCount">0</span> notes saved</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card panel schedule-panel">
+                  <div class="panel-header">
+                    <div>
+                      <h3>Today's schedule</h3>
+                      <p id="scheduleSummary">No study time planned.</p>
+                    </div>
+                    <button class="text-link" type="button" data-go-section="planner">
+                      Open planner <i class="bi bi-arrow-right"></i>
+                    </button>
+                  </div>
+                  <div class="panel-body" id="todayScheduleList" aria-live="polite">
+                    <div class="skeleton-row">
+                      <span class="skeleton skeleton-line short"></span>
+                      <span class="skeleton skeleton-line"></span>
+                    </div>
+                    <div class="skeleton-row">
+                      <span class="skeleton skeleton-line short"></span>
+                      <span class="skeleton skeleton-line"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============================ TASKS ============================ -->
+          <section
+            class="app-section"
+            id="section-tasks"
+            data-title="Task manager"
+            data-subtitle="Plan assignments and keep every deadline in view"
+          >
+            <div class="section-heading">
+              <div>
+                <h2>Task manager</h2>
+                <p>Capture what needs doing, then tick it off one by one.</p>
+              </div>
+              <button class="btn btn-primary" type="button" id="addTaskBtn">
+                <i class="bi bi-plus-lg"></i> New task
+              </button>
+            </div>
+
+            <div class="card panel">
+              <div class="task-toolbar">
+                <div class="filter-group" role="group" aria-label="Filter tasks">
+                  <button class="filter-btn active" type="button" data-task-filter="all">All</button>
+                  <button class="filter-btn" type="button" data-task-filter="pending">Pending</button>
+                  <button class="filter-btn" type="button" data-task-filter="completed">Completed</button>
+                </div>
+                <div class="task-toolbar-right">
+                  <span class="result-count" id="taskCount"></span>
+                  <div class="sort-control">
+                    <label for="taskSort">Sort by</label>
+                    <select class="form-select form-select-sm" id="taskSort">
+                      <option value="dueDate">Due date</option>
+                      <option value="priority">Priority</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="task-list" id="taskList" aria-live="polite">
+                <div class="skeleton-row">
+                  <span class="skeleton skeleton-circle"></span>
+                  <span class="skeleton skeleton-line"></span>
+                </div>
+                <div class="skeleton-row">
+                  <span class="skeleton skeleton-circle"></span>
+                  <span class="skeleton skeleton-line short"></span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============================ PLANNER ============================ -->
+          <section
+            class="app-section"
+            id="section-planner"
+            data-title="Study planner"
+            data-subtitle="Build a realistic daily study timetable"
+          >
+            <div class="section-heading">
+              <div>
+                <h2>Study planner</h2>
+                <p>Block out focused study time, one session at a time.</p>
+              </div>
+              <button class="btn btn-primary" type="button" id="addSessionBtn">
+                <i class="bi bi-plus-lg"></i> Add session
+              </button>
+            </div>
+
+            <div class="card panel planner-panel">
+              <div class="planner-toolbar">
+                <div class="date-navigator">
+                  <button class="icon-btn" type="button" id="prevDayBtn" aria-label="Previous day">
+                    <i class="bi bi-chevron-left"></i>
+                  </button>
+                  <label class="visually-hidden" for="plannerDate">Choose a day</label>
+                  <input class="form-control" type="date" id="plannerDate" />
+                  <button class="icon-btn" type="button" id="nextDayBtn" aria-label="Next day">
+                    <i class="bi bi-chevron-right"></i>
+                  </button>
+                  <button class="btn btn-sm btn-outline-secondary" type="button" id="todayPlannerBtn">
+                    Today
+                  </button>
+                </div>
+                <div class="planner-summary">
+                  <span class="summary-chip"><i class="bi bi-clock"></i><span id="plannerTotalDuration">0 min</span></span>
+                  <span class="summary-chip"><i class="bi bi-collection"></i><span id="plannerSessionCount">0 sessions</span></span>
+                </div>
+              </div>
+
+              <div class="planner-day-heading">
+                <h3 id="plannerDateHeading">Today</h3>
+                <p id="plannerDateSubheading">Your study timetable for the day.</p>
+              </div>
+
+              <div class="session-list" id="sessionList" aria-live="polite">
+                <div class="skeleton-row">
+                  <span class="skeleton skeleton-line short"></span>
+                  <span class="skeleton skeleton-line"></span>
+                </div>
+                <div class="skeleton-row">
+                  <span class="skeleton skeleton-line short"></span>
+                  <span class="skeleton skeleton-line"></span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============================ NOTES ============================ -->
+          <section
+            class="app-section"
+            id="section-notes"
+            data-title="Quick notes"
+            data-subtitle="Capture ideas, summaries and reminders"
+          >
+            <div class="section-heading">
+              <div>
+                <h2>Quick notes</h2>
+                <p>Keep important thoughts close and easy to find.</p>
+              </div>
+              <button class="btn btn-primary" type="button" id="addNoteBtn">
+                <i class="bi bi-plus-lg"></i> New note
+              </button>
+            </div>
+
+            <div class="card panel notes-panel">
+              <div class="notes-toolbar">
+                <div class="search-box">
+                  <i class="bi bi-search"></i>
+                  <label class="visually-hidden" for="noteSearch">Search notes</label>
+                  <input
+                    class="form-control"
+                    type="search"
+                    id="noteSearch"
+                    placeholder="Search notes by title or content..."
+                    autocomplete="off"
+                  />
+                  <button class="search-clear d-none" type="button" id="clearNoteSearch" aria-label="Clear search">
+                    <i class="bi bi-x-circle-fill"></i>
+                  </button>
+                </div>
+                <span class="result-count" id="notesCountLabel"></span>
+              </div>
+              <div class="notes-grid" id="notesGrid" aria-live="polite">
+                <div class="note-card skeleton-note">
+                  <span class="skeleton skeleton-line short"></span>
+                  <span class="skeleton skeleton-line"></span>
+                  <span class="skeleton skeleton-line"></span>
+                </div>
+                <div class="note-card skeleton-note">
+                  <span class="skeleton skeleton-line short"></span>
+                  <span class="skeleton skeleton-line"></span>
+                  <span class="skeleton skeleton-line short"></span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============================ TIMER ============================ -->
+          <section
+            class="app-section"
+            id="section-timer"
+            data-title="Focus timer"
+            data-subtitle="Work in focused blocks and take real breaks"
+          >
+            <div class="section-heading">
+              <div>
+                <h2>Focus timer</h2>
+                <p>The timer keeps running while you move around StudyFlow.</p>
+              </div>
+            </div>
+
+            <div class="row g-4">
+              <div class="col-xl-7">
+                <div class="card panel timer-panel">
+                  <div class="timer-modes" role="tablist" aria-label="Timer mode">
+                    <button class="timer-mode active" type="button" data-timer-mode="focus" role="tab" aria-selected="true">
+                      Focus <span>25 min</span>
+                    </button>
+                    <button class="timer-mode" type="button" data-timer-mode="short" role="tab" aria-selected="false">
+                      Short break <span>5 min</span>
+                    </button>
+                    <button class="timer-mode" type="button" data-timer-mode="long" role="tab" aria-selected="false">
+                      Long break <span>15 min</span>
+                    </button>
+                  </div>
+
+                  <div class="timer-ring-wrap">
+                    <svg class="timer-ring" viewBox="0 0 260 260" aria-hidden="true">
+                      <circle class="timer-ring-track" cx="130" cy="130" r="116"></circle>
+                      <circle
+                        class="timer-ring-progress"
+                        id="timerRingProgress"
+                        cx="130"
+                        cy="130"
+                        r="116"
+                        transform="rotate(-90 130 130)"
+                      ></circle>
+                    </svg>
+                    <div class="timer-center">
+                      <span class="timer-phase" id="timerPhase">Focus time</span>
+                      <strong class="timer-display" id="timerDisplay">25:00</strong>
+                      <span class="timer-status" id="timerStatus">Ready to start</span>
+                    </div>
+                  </div>
+
+                  <div class="timer-controls">
+                    <button class="btn btn-primary" type="button" id="timerStartBtn">
+                      <i class="bi bi-play-fill"></i> Start
+                    </button>
+                    <button class="btn btn-outline-secondary" type="button" id="timerPauseBtn" disabled>
+                      <i class="bi bi-pause-fill"></i> Pause
+                    </button>
+                    <button class="btn btn-outline-secondary" type="button" id="timerResumeBtn" disabled>
+                      <i class="bi bi-play-fill"></i> Resume
+                    </button>
+                    <button class="btn btn-ghost" type="button" id="timerResetBtn">
+                      <i class="bi bi-arrow-counterclockwise"></i> Reset
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-xl-5">
+                <div class="card panel focus-summary">
+                  <div class="panel-header">
+                    <div>
+                      <h3>Today's focus</h3>
+                      <p>Completed Pomodoro sessions.</p>
+                    </div>
+                  </div>
+                  <div class="focus-count-wrap">
+                    <strong id="focusCount">0</strong>
+                    <span>focus sessions today</span>
+                  </div>
+                  <div class="focus-progress"><div id="focusProgressBar"></div></div>
+                  <p class="focus-hint" id="focusHint">
+                    Complete your first focus session to start the day strong.
+                  </p>
+                </div>
+
+                <div class="card panel howto-card">
+                  <h3><i class="bi bi-info-circle"></i> How it works</h3>
+                  <ul>
+                    <li><strong>Focus:</strong> 25 minutes of distraction-free study.</li>
+                    <li><strong>Short break:</strong> 5 minutes to stretch and reset.</li>
+                    <li><strong>Long break:</strong> 15 minutes after a few focus blocks.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- ============================ TASK MODAL ============================ -->
+    <div class="modal fade" id="taskModal" tabindex="-1" aria-labelledby="taskModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <form id="taskForm" novalidate>
+            <div class="modal-header">
+              <div>
+                <h5 class="modal-title" id="taskModalTitle">Add task</h5>
+                <p class="modal-subtitle">Keep the details clear and the deadline visible.</p>
+              </div>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <input type="hidden" id="taskId" />
+              <div class="form-alert d-none" id="taskFormError" role="alert"></div>
+
+              <div class="mb-3">
+                <label class="form-label" for="taskTitle">Task title</label>
+                <input
+                  class="form-control"
+                  type="text"
+                  id="taskTitle"
+                  maxlength="120"
+                  placeholder="e.g. Revise chapter 4"
+                  required
+                />
+                <div class="invalid-feedback"></div>
+              </div>
+
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <label class="form-label" for="taskSubject">Subject</label>
+                  <input
+                    class="form-control"
+                    type="text"
+                    id="taskSubject"
+                    maxlength="60"
+                    placeholder="e.g. Biology"
+                    required
+                  />
+                  <div class="invalid-feedback"></div>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label" for="taskPriority">Priority</label>
+                  <select class="form-select" id="taskPriority">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                  </select>
+                  <div class="invalid-feedback"></div>
+                </div>
+              </div>
+
+              <div class="mt-3">
+                <label class="form-label" for="taskDueDate">Due date</label>
+                <input class="form-control" type="date" id="taskDueDate" required />
+                <div class="invalid-feedback"></div>
+              </div>
+
+              <div class="mt-3">
+                <label class="form-label" for="taskDescription">
+                  Description <span class="label-optional">(optional)</span>
+                </label>
+                <textarea
+                  class="form-control"
+                  id="taskDescription"
+                  rows="3"
+                  maxlength="1000"
+                  placeholder="Add notes, page numbers or what needs to be finished."
+                ></textarea>
+                <div class="invalid-feedback"></div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-primary" id="taskSubmitBtn">Save task</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================ SESSION MODAL ============================ -->
+    <div class="modal fade" id="sessionModal" tabindex="-1" aria-labelledby="sessionModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <form id="sessionForm" novalidate>
+            <div class="modal-header">
+              <div>
+                <h5 class="modal-title" id="sessionModalTitle">Add study session</h5>
+                <p class="modal-subtitle">Reserve a block of time for focused study.</p>
+              </div>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <input type="hidden" id="sessionId" />
+              <div class="form-alert d-none" id="sessionFormError" role="alert"></div>
+
+              <div class="mb-3">
+                <label class="form-label" for="sessionSubject">Subject</label>
+                <input
+                  class="form-control"
+                  type="text"
+                  id="sessionSubject"
+                  maxlength="80"
+                  placeholder="e.g. Mathematics revision"
+                  required
+                />
+                <div class="invalid-feedback"></div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label" for="sessionDate">Date</label>
+                <input class="form-control" type="date" id="sessionDate" required />
+                <div class="invalid-feedback"></div>
+              </div>
+
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <label class="form-label" for="sessionStartTime">Start time</label>
+                  <input class="form-control" type="time" id="sessionStartTime" required />
+                  <div class="invalid-feedback"></div>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label" for="sessionEndTime">End time</label>
+                  <input class="form-control" type="time" id="sessionEndTime" required />
+                  <div class="invalid-feedback"></div>
+                </div>
+              </div>
+              <p class="form-hint mt-3">
+                <i class="bi bi-info-circle"></i> The end time must be later than the start time, and sessions cannot overlap.
+              </p>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-primary" id="sessionSubmitBtn">Save session</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================ NOTE MODAL ============================ -->
+    <div class="modal fade" id="noteModal" tabindex="-1" aria-labelledby="noteModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <form id="noteForm" novalidate>
+            <div class="modal-header">
+              <div>
+                <h5 class="modal-title" id="noteModalTitle">New note</h5>
+                <p class="modal-subtitle">Write down anything worth remembering.</p>
+              </div>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <input type="hidden" id="noteId" />
+              <div class="form-alert d-none" id="noteFormError" role="alert"></div>
+
+              <div class="mb-3">
+                <label class="form-label" for="noteTitle">Title</label>
+                <input
+                  class="form-control"
+                  type="text"
+                  id="noteTitle"
+                  maxlength="120"
+                  placeholder="e.g. Key formulas for physics"
+                  required
+                />
+                <div class="invalid-feedback"></div>
+              </div>
+
+              <div>
+                <div class="d-flex justify-content-between align-items-center">
+                  <label class="form-label" for="noteContent">Content</label>
+                  <span class="character-count" id="noteContentCount">0 / 5000</span>
+                </div>
+                <textarea
+                  class="form-control"
+                  id="noteContent"
+                  rows="9"
+                  maxlength="5000"
+                  placeholder="Start typing your note..."
+                  required
+                ></textarea>
+                <div class="invalid-feedback"></div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-primary" id="noteSubmitBtn">Save note</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================ CONFIRM MODAL ============================ -->
+    <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content confirm-content">
+          <div class="confirm-icon"><i class="bi bi-exclamation-triangle"></i></div>
+          <h5 class="modal-title" id="confirmTitle">Are you sure?</h5>
+          <p id="confirmMessage">This action cannot be undone.</p>
+          <div class="confirm-actions">
+            <button type="button" class="btn btn-ghost" data-bs-dismiss="modal" id="confirmCancelBtn">
+              Cancel
+            </button>
+            <button type="button" class="btn btn-danger" id="confirmOkBtn">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>
